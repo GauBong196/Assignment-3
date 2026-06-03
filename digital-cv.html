@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Charter - Chi Tiết Dự Án Digital CV</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="CSS/digital-cv.css" />
+  </head>
+  <body>
+    <div class="container mt-3 no-print">
+      <a href="index.html" class="btn btn-sm btn-outline-secondary fw-medium">
+        <i class="bi bi-arrow-left"></i> Quay lại CV Cá Nhân
+      </a>
+    </div>
+
+    <main class="container my-4">
+      <div class="charter-grid-container">
+        <section class="charter-block goals-box">
+          <h2 class="block-title">Goals</h2>
+          <div class="block-inner-content">
+            <div class="item-row d-flex align-items-start">
+              <i class="bi bi-flag-fill me-3 text-secondary fs-5 mt-1"></i>
+              <div>
+                <h6 class="fw-bold mb-1">
+                  Mục tiêu 1: Responsive To Toàn Diện
+                </h6>
+                <p class="mb-0 text-muted small">
+                  Xây dựng giao diện trang web CV cá nhân responsive hoàn chỉnh,
+                  đảm bảo hiển thị đồng bộ và mượt mà trên cả 3 nền tảng thiết
+                  bị: Mobile, Tablet và Laptop.
+                </p>
+              </div>
+            </div>
+            <div class="item-row d-flex align-items-start">
+              <i class="bi bi-flag-fill me-3 text-secondary fs-5 mt-1"></i>
+              <div>
+                <h6 class="fw-bold mb-1">
+                  Mục tiêu 2: Tương tác DOM Chính Xác
+                </h6>
+                <p class="mb-0 text-muted small">
+                  Lập trình các chức năng ẩn/hiện thông tin nghề nghiệp bằng
+                  JavaScript thuần, xử lý dứt điểm lỗi bất đồng bộ trạng thái
+                  khi người dùng nhấn nút View More / View Less.
+                </p>
+              </div>
+            </div>
+            <div class="item-row d-flex align-items-start">
+              <i class="bi bi-flag-fill me-3 text-secondary fs-5 mt-1"></i>
+              <div>
+                <h6 class="fw-bold mb-1">
+                  Mục tiêu 3: Bảo mật Thông tin Giao diện
+                </h6>
+                <p class="mb-0 text-muted small">
+                  Tích hợp form điền Email để xác thực quyền hạn truy cập trước
+                  khi hiển thị toàn bộ phần thông tin liên hệ chi tiết của ứng
+                  viên.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="charter-block scopes-box">
+          <h2 class="block-title">Scopes</h2>
+          <div class="block-inner-content">
+            <div class="row g-3">
+              <div class="col-sm-6 col-12">
+                <h5 class="fw-bold text-success mb-3">
+                  <i class="bi bi-check-circle-fill me-2"></i>IN
+                </h5>
+                <p class="text-muted small mb-2">
+                  Thiết kế cấu trúc ngữ nghĩa ngữ cảnh bằng HTML5 và định dạng
+                  thẩm mỹ bằng hệ thống tiện ích Bootstrap 5.
+                </p>
+                <p class="text-muted small mb-0">
+                  Viết mã lệnh CSS tùy biến cho hệ thống lưới Grid bọc viền xanh
+                  của trang Project Charter độc lập.
+                </p>
+              </div>
+              <div class="col-sm-6 col-12">
+                <h5 class="fw-bold text-danger mb-3">
+                  <i class="bi bi-x-circle-fill me-2"></i>OUT
+                </h5>
+                <p class="text-muted small mb-2">
+                  Xử lý lưu trữ thông tin Email người dùng vào hệ quản trị cơ sở
+                  dữ liệu tập trung (Database Back-end).
+                </p>
+                <p class="text-muted small mb-0">
+                  Xây dựng trang quản lý (Dashboard Admin) để chỉnh sửa các dòng
+                  thông tin CV trực tiếp từ giao diện.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="charter-block team-box">
+          <h2 class="block-title">Team</h2>
+          <div class="block-inner-content">
+            <div class="member-row d-flex align-items-center">
+              <i class="bi bi-person-fill fs-4 text-primary me-3"></i>
+              <div>
+                <h6 class="fw-bold mb-0">Member 01 (Trưởng nhóm)</h6>
+                <span class="text-muted small"
+                  >Name: Bùi Thị Thuý Trinh - Lập trình UI/UX chính</span
+                >
+              </div>
+            </div>
+            <div class="member-row d-flex align-items-center">
+              <i class="bi bi-person-fill fs-4 text-primary me-3"></i>
+              <div>
+                <h6 class="fw-bold mb-0">Member 02 (Thành viên)</h6>
+                <span class="text-muted small"
+                  >Name: Phạm Toàn Thắng - Viết mã JavaScript tương tác</span
+                >
+              </div>
+            </div>
+            <div class="member-row d-flex align-items-center">
+              <i class="bi bi-person-fill fs-4 text-primary me-3"></i>
+              <div>
+                <h6 class="fw-bold mb-0">Member 03 (Thành viên)</h6>
+                <span class="text-muted small"
+                  >Name: Trần Phương Anh - Kiểm thử độ tương thích thiết
+                  bị</span
+                >
+              </div>
+            </div>
+            <div class="member-row d-flex align-items-center">
+              <i class="bi bi-person-fill fs-4 text-primary me-3"></i>
+              <div>
+                <h6 class="fw-bold mb-0">Member 04 (Thành viên)</h6>
+                <span class="text-muted small"
+                  >Name: Phạm Đức Tuấn - Tối ưu hóa SEO nội dung CV</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="charter-block primary-box">
+          <h2 class="block-title">Primary</h2>
+          <div class="block-inner-content">
+            <div class="d-flex align-items-start mb-3">
+              <i class="bi bi-exclamation-triangle-fill fs-5 me-3 mt-1"></i>
+              <p class="text-muted small mb-0">
+                <strong>Ưu tiên 1:</strong> Hoàn thiện cơ chế bắt sự kiện click
+                nút View More để mở rộng dữ liệu và tự động thay đổi chữ hiển
+                thị thành View Less ngay lập tức.
+              </p>
+            </div>
+            <div class="d-flex align-items-start">
+              <i class="bi bi-exclamation-triangle-fill fs-5 me-3 mt-1"></i>
+              <p class="text-muted small mb-0">
+                <strong>Ưu tiên 2:</strong> Đảm bảo toàn bộ khung viền 15px bao
+                quanh các ô phân đoạn không bị phá vỡ cấu trúc tỷ lệ khi co dãn
+                màn hình về kích thước điện thoại di động thông minh.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="charter-block timeline-box">
+          <h2 class="block-title">Timeline</h2>
+          <div class="block-inner-content project-timeline">
+            <div class="tl-node d-flex align-items-start">
+              <div class="tl-badge me-3">01</div>
+              <div class="tl-details w-100">
+                <h6 class="fw-bold mb-0">Khởi động Dự án</h6>
+                <p class="text-muted small mb-0">
+                  Phân tích yêu cầu đề bài, phác thảo sơ đồ phân chia thư mục
+                  chứa file HTML, CSS và JS.
+                </p>
+              </div>
+            </div>
+            <div class="tl-node d-flex align-items-start">
+              <div class="tl-badge me-3">02</div>
+              <div class="tl-details w-100">
+                <h6 class="fw-bold mb-0">Layout Base</h6>
+                <p class="text-muted small mb-0">
+                  Dựng khung phần Header, Banner ảnh đại diện cá nhân tràn viền,
+                  phân chia khu vực mục tiêu nghề nghiệp.
+                </p>
+              </div>
+            </div>
+            <div class="tl-node d-flex align-items-start">
+              <div class="tl-badge me-3">03</div>
+              <div class="tl-details w-100">
+                <h6 class="fw-bold mb-0">Tích hợp Form Xác thực</h6>
+                <p class="text-muted small mb-0">
+                  Cài đặt ô nhập dữ liệu, nút bấm gửi yêu cầu và đoạn text cảnh
+                  báo lỗi nhập Email để trống.
+                </p>
+              </div>
+            </div>
+            <div class="tl-node d-flex align-items-start">
+              <div class="tl-badge me-3">04</div>
+              <div class="tl-details w-100">
+                <h6 class="fw-bold mb-0">Phát triển Khối Kỹ năng</h6>
+                <p class="text-muted small mb-0">
+                  Tạo danh sách các ô lưới thông tin nghề nghiệp, ẩn nội dung
+                  chi tiết bằng thuộc tính CSS.
+                </p>
+              </div>
+            </div>
+            <div class="tl-node d-flex align-items-start">
+              <div class="tl-badge me-3">05</div>
+              <div class="tl-details w-100">
+                <h6 class="fw-bold mb-0">Xử lý Tương tác JavaScript</h6>
+                <p class="text-muted small mb-0">
+                  Viết hàm điều khiển sự kiện hover hiện nút View More và hoán
+                  đổi sang trạng thái View Less mượt mà.
+                </p>
+              </div>
+            </div>
+            <div class="tl-node d-flex align-items-start">
+              <div class="tl-badge me-3">06</div>
+              <div class="tl-details w-100">
+                <h6 class="fw-bold mb-0">Xây dựng Project Charter</h6>
+                <p class="text-muted small mb-0">
+                  Tách giao diện trang mô tả tổng quan dự án nâng cao sử dụng mô
+                  hình CSS Grid kết hợp đa cấu hình Responsive.
+                </p>
+              </div>
+            </div>
+            <div class="tl-node d-flex align-items-start">
+              <div class="tl-badge me-3">07</div>
+              <div class="tl-details w-100">
+                <h6 class="fw-bold mb-0">Kiểm thử & Đóng gói (Deployment)</h6>
+                <p class="text-muted small mb-0">
+                  Kiểm tra hiển thị chéo trên môi trường thiết bị giả lập
+                  Safari, Chrome; tiến hành nộp sản phẩm hoàn thiện lên hệ
+                  thống.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

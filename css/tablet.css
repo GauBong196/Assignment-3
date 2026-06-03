@@ -1,0 +1,226 @@
+/* ==========================================================================
+   GIAO DIỆN TABLET (DƯỚI 992PX)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. XỬ LÝ THANH MENU VÀ CÁC ĐƯỜNG KẺ
+   -------------------------------------------------------------------------- */
+/* Ẩn hoàn toàn khối chứa ảnh avatar */
+.avatar-wrapper {
+  display: none !important;
+}
+
+/* Cấu hình lại hàng chứa menu trên tablet */
+.menu-grid-row {
+  display: flex !important;
+  justify-content: center !important; /* Gom các mục menu sát vào tâm giữa */
+  align-items: center;
+  min-height: 65px !important; /* Thu gọn chiều cao menu một chút */
+}
+
+/* Định dạng lại các ô item menu trên tablet */
+.menu-item {
+  flex: 0 1 auto !important; /* Không bắt ép chia đều 100% nữa mà co theo cụm chữ */
+  padding: 0 10px !important; /* Tạo khoảng cách vừa vặn giữa các chữ (khoảng 50px tổng) */
+  position: relative;
+  border: none !important;
+}
+
+/* Xóa bỏ hoàn toàn các pseudo-element đường kẻ cũ của Desktop */
+.menu-item::after {
+  display: none !important;
+}
+
+/* Tạo lại đường kẻ phân cách mới */
+.menu-item:not(:last-child)::after {
+  display: block !important;
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 30%;
+  height: 40%;
+  width: 1px;
+  background-color: #dee2e6;
+}
+
+/* Ẩn hoàn toàn cột đệm trống ở giữa */
+.menu-grid-row > .col-md-1 {
+  display: none !important;
+}
+
+/* Thu nhỏ nhẹ padding của link chữ trên tablet */
+.menu-link {
+  padding: 12px 0 !important;
+  font-size: 0.9rem !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. TỐI ƯU LAYOUT 2 CỘT 1 HÀNG CHO PHẦN THÂN
+   -------------------------------------------------------------------------- */
+.info-section-left,
+.info-section-right {
+  /* Thu hẹp padding */
+  padding: 60px 30px 60px 30px !important;
+  min-height: 440px !important;
+}
+
+.content-container {
+  max-width: 440px !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. TINH CHỈNH BANNER CHO TABLET
+   -------------------------------------------------------------------------- */
+.custom-banner {
+  height: 300px !important;
+}
+
+.banner-title {
+  font-size: 2rem !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. THÔNG TIN NGHỀ NGHIỆP
+   -------------------------------------------------------------------------- */
+/* Tăng khoảng cách đệm trong card một chút cho thoáng mắt trên Tablet */
+.career-card {
+  padding: 20px !important;
+}
+
+/* Giữ cho nhóm thanh kỹ năng/ngôn ngữ không bị giãn quá dài */
+.custom-bar-group {
+  width: 100% !important;
+  max-width: 180px; /* Đặt giới hạn vừa vặn lý tưởng */
+}
+
+/* Đảm bảo khối sở thích trải đều đẹp trên không gian rộng của 2 cột */
+.hobby-box {
+  max-width: 80px;
+}
+
+/* --------------------------------------------------------------------------
+   5. CHỨNG CHỈ
+   -------------------------------------------------------------------------- */
+/* Thu hẹp khoảng cách gap giữa 2 cột để tăng không gian hiển thị */
+.certificate-grid {
+  --bs-gutter-x: 1.5rem !important; /* Giảm gap ngang của Bootstrap */
+}
+
+/* Đẩy sát lề trái của cột số 2 một chút cho cân đối */
+.certificate-grid .col:nth-child(even) {
+  padding-left: 1.5rem !important;
+}
+
+/* THU NHỎ KÍCH CỠ KHỐI ẢNH TRÊN TABLET */
+.certificate-img-wrapper {
+  max-width: 130px; /* Thu nhỏ từ 180px xuống 130px giúp layout không bao giờ bị vỡ */
+}
+
+/* Thu nhỏ nhẹ font chữ tiêu đề trên tablet để tránh xuống dòng quá nhiều */
+.cert-name {
+  font-size: 0.85rem !important;
+}
+
+.cert-details {
+  font-size: 0.8rem;
+}
+
+/* ----------------------------------------------------
+   6. DỰ ÁN
+   ---------------------------------------------------- */
+
+/* 1. Thu nhỏ chiều cao ảnh dự án để không chiếm quá nhiều diện tích dọc */
+.project-banner-img {
+  height: 140px !important; /* Hạ từ 230px xuống 140px cho vừa vặn */
+}
+
+/* 2. Giảm cỡ chữ tiêu đề dự án */
+.project-main-link {
+  font-size: 0.95rem !important;
+}
+
+/* 3. Tối ưu thanh Meta chứa Năm và Icon */
+.project-meta-row {
+  font-size: 0.75rem !important; /* Thu nhỏ chữ */
+}
+.project-meta-row .meta-item {
+  font-size: 0.75rem !important;
+}
+.project-meta-row i {
+  font-size: 0.85rem !important; /* Thu nhỏ icon */
+}
+.project-year-badge {
+  font-size: 0.7rem !important;
+  padding: 4px 10px !important; /* Thu nhỏ nút Badge năm */
+}
+
+/* 4. Tối ưu bảng chi tiết nội dung phẳng */
+.project-info-table .info-label {
+  padding: 10px 6px 10px 10px !important;
+  /* Giảm padding */
+}
+
+.project-info-table .info-content {
+  width: 70% !important;
+  font-size: 0.78rem !important;
+  line-height: 1.4;
+  padding: 10px 10px 10px 6px !important;
+  /* Giảm padding */
+}
+
+/* --------------------------------------------------------------------------
+   7. FOOTER
+   -------------------------------------------------------------------------- */
+.footer-social-link i {
+  font-size: 1.2rem;
+}
+
+.footer-social-link .social-text {
+  font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   CSS CHỨC NĂNG ẨN HIỆN THÔNG TIN CÁ NHÂN
+   ========================================================================== */
+
+/* Class bắt buộc để ẩn phần tử */
+.hide {
+  display: none !important;
+}
+
+/* Tinh chỉnh lại ô Input và Nút bấm chuẩn form */
+#user-email-input {
+  border-color: #ced4da;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+}
+
+#user-email-input:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.btn-primary {
+  background-color: #1d75c7 !important;
+  border-color: #1d75c7 !important;
+}
+
+/* Định dạng khối thông tin sau khi được kích hoạt hiện lên */
+.personal-details-box {
+  background-color: #ffffff;
+  padding: 24px;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  animation: fadeInEffect 0.4s ease-in-out;
+}
+
+@keyframes fadeInEffect {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

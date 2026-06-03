@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assignment 3</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <!-- CHIA FILE CSS -->
+    <link rel="stylesheet" href="css/laptop.css" />
+    <link
+      rel="stylesheet"
+      href="css/tablet.css"
+      media="screen and (max-width: 991.98px)"
+    />
+    <link
+      rel="stylesheet"
+      href="css/mobile.css"
+      media="screen and (max-width: 767.98px)"
+    />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="position-relative w-100 overflow-hidden">
+      <div
+        class="custom-banner text-white d-flex flex-column align-items-center justify-content-center text-center px-3"
+        style="
+          background-image:
+            linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+            url(&quot;images/banner.jpg&quot;);
+        "
+      >
+        <h1 class="fw-bold text-uppercase mb-2 banner-title">
+          Bùi Thị Thúy Trinh
+        </h1>
+        <p class="fs-5 fw-light m-0 banner-subtitle">Full Stack Developer</p>
+      </div>
+    </header>
+
+    <!-- NAVIGATION -->
+    <div
+      class="container-fluid bg-white border-bottom shadow-sm continuous-menu-bar"
+    >
+      <div class="container position-relative">
+        <div class="avatar-wrapper">
+          <img
+            src="images/default-avatar.webp"
+            alt="Bùi Thị Thúy Trinh"
+            class="rounded-circle border border-4 border-white shadow"
+          />
+        </div>
+
+        <div class="row align-items-center text-center fw-bold menu-grid-row">
+          <div class="col-md-3 menu-item border-end">
+            <a
+              href="#"
+              class="menu-link d-flex align-items-center justify-content-center gap-2 py-3"
+            >
+              <i class="bi bi-person-fill fs-5"></i>
+              <span>THÔNG TIN</span>
+            </a>
+          </div>
+
+          <div class="col-md-3 menu-item border-end-md">
+            <a
+              href="#"
+              class="menu-link d-flex align-items-center justify-content-center gap-2 py-3"
+            >
+              <i class="bi bi-file-earmark-text-fill fs-5"></i>
+              <span>LÝ LỊCH</span>
+            </a>
+          </div>
+
+          <div class="col-md-1"></div>
+
+          <div class="col-md-3 menu-item border-start-md border-end">
+            <a
+              href="#"
+              class="menu-link d-flex align-items-center justify-content-center gap-2 py-3"
+            >
+              <i class="bi bi-envelope-fill fs-5"></i>
+              <span>CHỨNG CHỈ</span>
+            </a>
+          </div>
+
+          <div class="col-md-2 menu-item">
+            <a
+              href="#"
+              class="menu-link d-flex align-items-center justify-content-center gap-2 py-3"
+            >
+              <i class="bi bi-star-fill fs-5"></i>
+              <span>DỰ ÁN</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- THÔNG TIN CÁ NHÂN -->
+    <section class="info-section container-fluid g-0 border-top border-bottom">
+      <div class="row g-0 min-vh-50">
+        <div class="col-md-6 info-section-left py-5 d-flex align-items-start">
+          <div
+            class="pe-3 pe-md-5 ps-3 ps-lg-auto ms-lg-auto"
+            style="max-width: 570px; width: 100%"
+          >
+            <h2 class="fw-bold mb-4 text-dark">Mục tiêu nghề nghiệp</h2>
+            <p class="text-muted lh-base mb-0">
+              Là một sinh viên đã hoàn thành chương trình chứng chỉ Doanh nghiệp
+              của FUNiX. Em mong muốn mình sẽ được làm việc với vị trí Fullstack
+              Developer, có thể vận dụng những kiến thức đã được trau dồi và
+              không ngừng học hỏi để phát triển bản thân, cũng như hoàn thành
+              tốt nhất công việc được giao.
+            </p>
+          </div>
+        </div>
+
+        <div class="col-md-6 info-section-right py-5 d-flex align-items-start">
+          <div
+            class="ps-3 ps-md-5 pe-3 pe-lg-auto me-lg-auto"
+            style="max-width: 570px; width: 100%"
+          >
+            <h2 class="fw-bold mb-4 text-dark">Thông tin cá nhân</h2>
+
+            <!-- KHỐI NHẬP EMAIL -->
+            <div
+              id="email-form-container"
+              class="bg-white p-4 border rounded shadow-sm"
+            >
+              <form id="info-auth-form" novalidate>
+                <div class="mb-3">
+                  <label
+                    for="user-email-input"
+                    class="form-label text-muted small mb-2"
+                    >Hãy nhập email để xác thực truy cập:</label
+                  >
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="user-email-input"
+                    placeholder="Enter email"
+                    required
+                  />
+                  <div id="email-error-msg" class="text-danger small mt-2 hide">
+                    Email không hợp lệ hoặc để trống. Vui lòng thử lại!
+                  </div>
+                </div>
+                <button
+                  type="submit"
+                  class="btn btn-primary px-4 fw-medium text-white"
+                >
+                  Submit
+                </button>
+              </form>
+            </div>
+
+            <!-- KHỐI THÔNG TIN HIỆN -->
+            <div id="personal-info-container" class="personal-info-box hide">
+              <div class="info-item d-flex mb-3">
+                <span class="info-label fw-bold">Giới tính:</span>
+                <span class="info-value text-muted">Nữ</span>
+              </div>
+              <div class="info-item d-flex mb-3">
+                <span class="info-label fw-bold">Ngày sinh:</span>
+                <span class="info-value text-muted">09/08/1992</span>
+              </div>
+              <div class="info-item d-flex mb-3">
+                <span class="info-label fw-bold">Điện thoại:</span>
+                <span class="info-value text-muted">0968571701</span>
+              </div>
+              <div class="info-item d-flex mb-3">
+                <span class="info-label fw-bold">Email:</span>
+                <span class="info-value text-muted">sinhvien@funix.edu.vn</span>
+              </div>
+              <div class="info-item d-flex mb-3">
+                <span class="info-label fw-bold">Địa chỉ:</span>
+                <span class="info-value text-muted"
+                  >Số 10, Phạm Văn Bạch, Hà Nội</span
+                >
+              </div>
+              <div class="info-item d-flex mb-4">
+                <span class="info-label fw-bold">Website:</span>
+                <span class="info-value">
+                  <a
+                    href="https://trynkbui.com"
+                    target="_blank"
+                    rel="noopener"
+                    class="text-primary text-decoration-underline"
+                    >https://trynkbui.com</a
+                  >
+                </span>
+              </div>
+              <div class="d-flex gap-3 footer-social-icons fs-5">
+                <a href="#" class="text-primary"
+                  ><i class="bi bi-twitter-x"></i
+                ></a>
+                <a href="#" class="text-primary"
+                  ><i class="bi bi-facebook"></i
+                ></a>
+                <a href="#" class="text-primary"
+                  ><i class="bi bi-google"></i
+                ></a>
+                <a href="#" class="text-primary"
+                  ><i class="bi bi-linkedin"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THÔNG TIN NGHỀ NGHIỆP -->
+    <section class="container my-5 career-section">
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <!-- Kinh nghiệm -->
+        <div class="col">
+          <div class="card h-100 career-card">
+            <div
+              class="card-header d-flex justify-content-between align-items-center bg-white border-bottom-0"
+            >
+              <h3 class="card-title m-0 fw-bold">Kinh nghiệm</h3>
+              <i class="bi bi-briefcase text-muted header-icon-bi"></i>
+            </div>
+            <div
+              class="card-body position-relative timeline-container career-details-content hide"
+            >
+              <div class="timeline-item">
+                <div class="timeline-badge"></div>
+                <h4 class="item-title fw-bold m-0">
+                  Full Stack Developer - Công ty Eco Mobile
+                </h4>
+                <div class="item-time text-muted my-2">
+                  05/2022 -
+                  <span class="badge badge-current ms-1">Hiện tại</span>
+                </div>
+                <ul class="item-details text-muted ps-3">
+                  <li>
+                    Xây dựng, phát triển Website dựa trên thiết kế và yêu cầu đã
+                    có.
+                  </li>
+                  <li>
+                    Phân tích và thiết kế Database, sử dụng các hệ quản trị CSDL
+                    (MySQL, SQLServer, NoSQL,...) và viết được các câu truy vấn.
+                  </li>
+                  <li>
+                    Sử dụng ngôn ngữ server-side (Python, Java,...) để xây dựng
+                    các Web Service.
+                  </li>
+                </ul>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-badge"></div>
+                <h4 class="item-title fw-bold m-0">
+                  Website Designer - Công ty CodeLab
+                </h4>
+                <div class="item-time text-muted my-2">06/2021 - 04/2022</div>
+                <ul class="item-details text-muted ps-3">
+                  <li>Thiết kế Website dựa trên yêu cầu của khách hàng.</li>
+                  <li>Sử dụng các công cụ: Figma, Canva, PTS.</li>
+                </ul>
+              </div>
+            </div>
+            <!-- Button -->
+            <div class="action-trigger-zone mt-3">
+              <button
+                type="button"
+                class="btn btn-warning btn-sm fw-medium text-dark btn-toggle-view px-3 rounded-pill"
+              >
+                <i class="bi bi-caret-down-fill me-1"></i> VIEW MORE
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Học vấn -->
+        <div class="col">
+          <div class="card h-100 career-card">
+            <div
+              class="card-header d-flex justify-content-between align-items-center bg-white border-bottom-0"
+            >
+              <h3 class="card-title m-0 fw-bold">Học vấn</h3>
+              <i class="bi bi-pencil-造型 text-muted header-icon-bi">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="28"
+                  height="28"
+                  fill="currentColor"
+                  class="bi bi-pencil"
+                  viewBox="0 0 16 16"
+                >
+                  <path
+                    d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"
+                  ></path>
+                </svg>
+              </i>
+            </div>
+            <div
+              class="card-body position-relative timeline-container career-details-content hide"
+            >
+              <div class="timeline-item">
+                <div class="timeline-badge"></div>
+                <h4 class="item-title fw-bold m-0">Funix</h4>
+                <div class="item-time text-muted my-2">06/2021 - 05/2022</div>
+                <ul class="item-details text-muted ps-3">
+                  <li>Tốt nghiệp chứng chỉ doanh nghiệp nhánh Fullstack.</li>
+                  <li>GPA: 9/10</li>
+                </ul>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-badge"></div>
+                <h4 class="item-title fw-bold m-0">Cử nhân - ĐH FPT</h4>
+                <div class="item-time text-muted my-2">08/2016 - 07/2019</div>
+                <ul class="item-details text-muted ps-3">
+                  <li>Chuyên ngành: Kỹ thuật phần mềm.</li>
+                  <li>GPA: 3.2/4</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Button -->
+            <div class="action-trigger-zone mt-3">
+              <button
+                type="button"
+                class="btn btn-warning btn-sm fw-medium text-dark btn-toggle-view px-3 rounded-pill"
+              >
+                <i class="bi bi-caret-down-fill me-1"></i> VIEW MORE
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hoạt động -->
+        <div class="col">
+          <div class="card h-100 career-card">
+            <div
+              class="card-header d-flex justify-content-between align-items-center bg-white border-bottom-0"
+            >
+              <h3 class="card-title m-0 fw-bold">Hoạt động</h3>
+              <i class="bi bi-briefcase text-muted header-icon-bi"></i>
+            </div>
+            <div
+              class="card-body position-relative timeline-container career-details-content hide"
+            >
+              <div class="timeline-item">
+                <div class="timeline-badge"></div>
+                <h4 class="item-title fw-bold m-0">FPT Edu Hackathon 2019</h4>
+                <div class="item-time text-muted my-2">06/2019 - 05/2019</div>
+                <ul class="item-details text-muted ps-3">
+                  <li>Giải 3 bảng A</li>
+                  <li>Đề tài: Trang web về phân loại rác thải.</li>
+                </ul>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-badge"></div>
+                <h4 class="item-title fw-bold m-0">Câu lạc bộ Z</h4>
+                <div class="item-time text-muted my-2">08/2016 - 07/2017</div>
+                <ul class="item-details text-muted ps-3">
+                  <li>Trưởng ban chuyên môn</li>
+                </ul>
+              </div>
+            </div>
+            <!-- Button -->
+            <div class="action-trigger-zone mt-3">
+              <button
+                type="button"
+                class="btn btn-warning btn-sm fw-medium text-dark btn-toggle-view px-3 rounded-pill"
+              >
+                <i class="bi bi-caret-down-fill me-1"></i> VIEW MORE
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sở thích -->
+        <div class="col">
+          <div class="card h-100 career-card">
+            <div
+              class="card-header d-flex justify-content-between align-items-center bg-white border-bottom-0"
+            >
+              <h3 class="card-title m-0 fw-bold">Sở thích</h3>
+              <i class="bi bi-heart text-muted header-icon-bi"></i>
+            </div>
+            <div class="card-body pt-2 px-2 career-details-content hide">
+              <div
+                class="d-flex flex-row flex-nowrap justify-content-between mt-3"
+              >
+                <div class="hobby-box text-center">
+                  <div class="hobby-circle-wrap">
+                    <i class="bi bi-megaphone"></i>
+                  </div>
+                  <span class="hobby-name">Âm nhạc</span>
+                </div>
+
+                <div class="hobby-box text-center">
+                  <div class="hobby-circle-wrap">
+                    <i class="bi bi-vector-pen"></i>
+                  </div>
+                  <span class="hobby-name">Chơi game</span>
+                </div>
+
+                <div class="hobby-box text-center">
+                  <div class="hobby-circle-wrap">
+                    <i class="bi bi-balloon-heart"></i>
+                  </div>
+                  <span class="hobby-name">Du lịch</span>
+                </div>
+
+                <div class="hobby-box text-center">
+                  <div class="hobby-circle-wrap">
+                    <i class="bi bi-basket"></i>
+                  </div>
+                  <span class="hobby-name">Nấu ăn</span>
+                </div>
+              </div>
+            </div>
+            <!-- Button -->
+            <div class="action-trigger-zone mt-3">
+              <button
+                type="button"
+                class="btn btn-warning btn-sm fw-medium text-dark btn-toggle-view px-3 rounded-pill"
+              >
+                <i class="bi bi-caret-down-fill me-1"></i> VIEW MORE
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ngôn ngữ -->
+        <div class="col">
+          <div class="card h-100 career-card">
+            <div
+              class="card-header d-flex justify-content-between align-items-center bg-white border-bottom-0"
+            >
+              <h3 class="card-title m-0 fw-bold">Ngôn ngữ</h3>
+              <i class="bi bi-mic text-muted header-icon-bi"></i>
+            </div>
+            <div class="card-body pt-3 career-details-content hide">
+              <div class="metric-item">
+                <div class="metric-name fw-normal">Tiếng Anh - IELTS 7.0</div>
+                <div class="custom-bar-group">
+                  <div class="c-bar c-filled"></div>
+                  <div class="c-bar c-filled"></div>
+                  <div class="c-bar c-empty"></div>
+                </div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-name fw-normal">Tiếng Nhật - JLPT N4</div>
+                <div class="custom-bar-group">
+                  <div class="c-bar c-filled"></div>
+                  <div class="c-bar c-empty"></div>
+                  <div class="c-bar c-empty"></div>
+                </div>
+              </div>
+            </div>
+            <!-- Button -->
+            <div class="action-trigger-zone mt-3">
+              <button
+                type="button"
+                class="btn btn-warning btn-sm fw-medium text-dark btn-toggle-view px-3 rounded-pill"
+              >
+                <i class="bi bi-caret-down-fill me-1"></i> VIEW MORE
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kỹ năng -->
+        <div class="col">
+          <div class="card h-100 career-card">
+            <div
+              class="card-header d-flex justify-content-between align-items-center bg-white border-bottom-0"
+            >
+              <h3 class="card-title m-0 fw-bold">Kỹ năng</h3>
+              <i class="bi bi-wrench-adjustable text-muted header-icon-bi"></i>
+            </div>
+            <div class="card-body pt-3 career-details-content hide">
+              <div class="metric-item">
+                <div class="metric-name fw-normal">HTML/CSS: Fundamental</div>
+                <div class="custom-bar-group">
+                  <div class="c-bar c-filled"></div>
+                  <div class="c-bar c-empty"></div>
+                  <div class="c-bar c-empty"></div>
+                </div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-name fw-normal">
+                  Javascript: Intermediate
+                </div>
+                <div class="custom-bar-group">
+                  <div class="c-bar c-filled"></div>
+                  <div class="c-bar c-filled"></div>
+                  <div class="c-bar c-empty"></div>
+                </div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-name fw-normal">NodeJS: Intermediate</div>
+                <div class="custom-bar-group">
+                  <div class="c-bar c-filled"></div>
+                  <div class="c-bar c-filled"></div>
+                  <div class="c-bar c-empty"></div>
+                </div>
+              </div>
+              <div class="metric-item">
+                <div class="metric-name fw-normal">
+                  Bootstrap 5: Fundamental
+                </div>
+                <div class="custom-bar-group">
+                  <div class="c-bar c-filled"></div>
+                  <div class="c-bar c-empty"></div>
+                  <div class="c-bar c-empty"></div>
+                </div>
+              </div>
+            </div>
+            <!-- Button -->
+            <div class="action-trigger-zone mt-3">
+              <button
+                type="button"
+                class="btn btn-warning btn-sm fw-medium text-dark btn-toggle-view px-3 rounded-pill"
+              >
+                <i class="bi bi-caret-down-fill me-1"></i> VIEW MORE
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHỨNG CHỈ -->
+    <section class="certificate-section-wrapper py-5">
+      <div class="container my-5 certificate-section">
+        <div class="d-flex align-items-center gap-2 mb-4">
+          <h2 class="section-title m-0 fw-bold">Chứng chỉ - Giải thưởng</h2>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 g-5 certificate-grid">
+          <div class="col certificate-col">
+            <div
+              class="d-flex flex-column flex-sm-row align-items-start gap-4 h-100 pb-3"
+            >
+              <div class="certificate-img-wrapper">
+                <img
+                  src="images/Cert_WEB.png"
+                  alt="Chứng chỉ lập trình web"
+                  class="img-fluid certificate-img"
+                />
+              </div>
+              <div class="certificate-info">
+                <h4 class="cert-name fw-bold text-uppercase m-0">
+                  Chứng chỉ lập trình web - Funix
+                </h4>
+                <ul class="cert-details list-unstyled text-muted mt-2">
+                  <li>- Chứng chỉ thuộc chương trình CCDN</li>
+                  <li>- GPA: 8.6</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col certificate-col">
+            <div
+              class="d-flex flex-column flex-sm-row align-items-start gap-4 h-100 pb-3"
+            >
+              <div class="certificate-img-wrapper">
+                <img
+                  src="images/Cert_PRF.png"
+                  alt="Chứng chỉ Javascript"
+                  class="img-fluid certificate-img"
+                />
+              </div>
+              <div class="certificate-info">
+                <h4 class="cert-name fw-bold text-uppercase m-0">
+                  Chứng chỉ lập trình Javascript - Funix
+                </h4>
+                <ul class="cert-details list-unstyled text-muted mt-2">
+                  <li>- Chứng chỉ thuộc chương trình CCDN</li>
+                  <li>- GPA: 8.9</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col certificate-col">
+            <div
+              class="d-flex flex-column flex-sm-row align-items-start gap-4 h-100 pb-3"
+            >
+              <div class="certificate-img-wrapper">
+                <img
+                  src="images/Cert_DBI.png"
+                  alt="Chứng chỉ Database"
+                  class="img-fluid certificate-img"
+                />
+              </div>
+              <div class="certificate-info">
+                <h4 class="cert-name fw-bold text-uppercase m-0">
+                  Chứng chỉ thiết kế Database - Funix
+                </h4>
+                <ul class="cert-details list-unstyled text-muted mt-2">
+                  <li>- Chứng chỉ thuộc chương trình CCDN</li>
+                  <li>- GPA: 8.0</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DỰ ÁN -->
+    <section class="container my-5 project-section">
+      <h2 class="fw-bold mb-4 text-dark project-section-title">Dự án</h2>
+
+      <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        <div class="col">
+          <div class="card h-100 project-custom-card shadow-sm border-light">
+            <img
+              src="images/project_1.png"
+              alt="Cà phê Phê La"
+              class="card-img-top project-card-img"
+            />
+
+            <div class="card-body p-0">
+              <h3 class="px-3 pt-4 pb-2 m-0">
+                <a
+                  href="digital-cv.html"
+                  target="_blank"
+                  rel="noopener"
+                  class="project-main-link fw-bold text-decoration-underline text-uppercase"
+                >
+                  CÀ PHÊ PHÊ LA
+                </a>
+              </h3>
+
+              <div
+                class="project-meta-bar d-flex flex-column flex-md-row justify-content-md-around align-items-start align-items-md-center p-3 bg-white border-top border-bottom"
+              >
+                <div class="meta-item-mb">
+                  <span class="badge project-year-badge fw-normal">2021</span>
+                </div>
+
+                <div class="meta-text-mb fw-normal">
+                  <i class="bi bi-person-fill"></i> FUNiX
+                </div>
+
+                <div class="meta-text-mb fw-normal">
+                  <i class="bi bi-lightbulb-fill"></i> Developer
+                </div>
+              </div>
+
+              <table class="table table-borderless project-info-table m-0">
+                <tbody>
+                  <tr>
+                    <td class="info-label text-muted text-start align-top">
+                      Mô tả
+                    </td>
+                    <td class="info-content text-dark align-top">
+                      Trang Web giới thiệu, đặt hàng online và các thông tin
+                      khuyến mãi của Phê La. Bao gồm các chức năng thêm/sửa/xóa.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="info-label text-muted text-start align-top">
+                      Nhiệm vụ
+                    </td>
+                    <td class="info-content text-dark align-top">
+                      <div class="duty-text">- Phát triển code</div>
+                      <div class="duty-text">- Review code</div>
+                      <div class="duty-text">- Tối ưu code</div>
+                      <div class="duty-text">- Xử lý lỗi</div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      class="info-label text-muted text-start align-middle border-0"
+                    >
+                      Công nghệ
+                    </td>
+                    <td class="info-content text-dark align-middle border-0">
+                      - HTML, CSS
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100 project-custom-card shadow-sm border-light">
+            <img
+              src="images/project_2.png"
+              alt="Website GreenBeli"
+              class="card-img-top project-card-img"
+            />
+            <div class="card-body p-0">
+              <h3 class="px-3 pt-4 pb-2 m-0">
+                <a
+                  href="digital-cv.html"
+                  target="_blank"
+                  rel="noopener"
+                  class="project-main-link fw-bold text-decoration-underline text-uppercase"
+                >
+                  WEBSITE GREENBELI
+                </a>
+              </h3>
+
+              <div
+                class="project-meta-bar d-flex flex-column flex-md-row justify-content-md-around align-items-start align-items-md-center p-3 bg-white border-top border-bottom"
+              >
+                <div class="meta-item-mb">
+                  <span class="badge project-year-badge fw-normal">2023</span>
+                </div>
+
+                <div class="meta-text-mb fw-normal">
+                  <i class="bi bi-person-fill"></i> FUNiX
+                </div>
+
+                <div class="meta-text-mb fw-normal">
+                  <i class="bi bi-lightbulb-fill"></i> Developer
+                </div>
+              </div>
+
+              <table class="table table-borderless project-info-table m-0">
+                <tbody>
+                  <tr>
+                    <td class="info-label text-muted text-start align-top">
+                      Mô tả
+                    </td>
+                    <td class="info-content text-dark align-top">
+                      Trang Web tìm kiếm các quán cà phê, nhà hàng sử dụng thân
+                      thiệu với môi trường. Bao gồm các chức năng thêm/sửa/xóa
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="info-label text-muted text-start align-top">
+                      Nhiệm vụ
+                    </td>
+                    <td class="info-content text-dark align-top">
+                      <div class="duty-text">- Phát triển code</div>
+                      <div class="duty-text">- Review code</div>
+                      <div class="duty-text">- Tối ưu code</div>
+                      <div class="duty-text">- Xử lý lỗi</div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      class="info-label text-muted text-start align-middle border-0"
+                    >
+                      Công nghệ
+                    </td>
+                    <td class="info-content text-dark align-middle border-0">
+                      - HTML, CSS, Javascript
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card h-100 project-custom-card shadow-sm border-light">
+            <img
+              src="images/project_3.png"
+              alt="Ứng dụng Soya Garden"
+              class="card-img-top project-card-img"
+            />
+            <div class="card-body p-0">
+              <h3 class="px-3 pt-4 pb-2 m-0">
+                <a
+                  href="digital-cv.html"
+                  target="_blank"
+                  rel="noopener"
+                  class="project-main-link fw-bold text-decoration-underline text-uppercase"
+                >
+                  ỨNG DỤNG SOYA GARDEN
+                </a>
+              </h3>
+
+              <div
+                class="project-meta-bar d-flex flex-column flex-md-row justify-content-md-around align-items-start align-items-md-center p-3 bg-white border-top border-bottom"
+              >
+                <div class="meta-item-mb">
+                  <span class="badge project-year-badge fw-normal">2024</span>
+                </div>
+
+                <div class="meta-text-mb fw-normal">
+                  <i class="bi bi-person-fill"></i> FUNiX
+                </div>
+
+                <div class="meta-text-mb fw-normal">
+                  <i class="bi bi-lightbulb-fill"></i> Developer
+                </div>
+              </div>
+
+              <table class="table table-borderless project-info-table m-0">
+                <tbody>
+                  <tr>
+                    <td class="info-label text-muted text-start align-top">
+                      Mô tả
+                    </td>
+                    <td class="info-content text-dark align-top">
+                      Ứng dụng giới thiệu, đặt hàng online và các thông tin
+                      khuyến mãi của Soya Garden. Bao gồm các chức năng
+                      thêm/sửa/xóa.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="info-label text-muted text-start align-top">
+                      Nhiệm vụ
+                    </td>
+                    <td class="info-content text-dark align-top">
+                      <div class="duty-text">- Phát triển code</div>
+                      <div class="duty-text">- Review code</div>
+                      <div class="duty-text">- Tối ưu code</div>
+                      <div class="duty-text">- Xử lý lỗi</div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td
+                      class="info-label text-muted text-start align-middle border-0"
+                    >
+                      Công nghệ
+                    </td>
+                    <td class="info-content text-dark align-middle border-0">
+                      - HTML, CSS, Javascript
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="custom-portfolio-footer py-4 bg-white mt-5">
+      <div class="container">
+        <div
+          class="d-flex flex-row justify-content-center align-items-center gap-4 gap-md-5 footer-icon-container"
+        >
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="footer-social-link d-flex align-items-center text-decoration-none"
+          >
+            <i class="bi bi-facebook social-icon-fb"></i>
+            <span class="ms-2 social-text">Facebook</span>
+          </a>
+
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="footer-social-link d-flex align-items-center text-decoration-none"
+          >
+            <i class="bi bi-linkedin social-icon-ln"></i>
+            <span class="ms-2 social-text">Linkedin</span>
+          </a>
+
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="footer-social-link d-flex align-items-center text-decoration-none"
+          >
+            <i class="bi bi-github social-icon-gh"></i>
+            <span class="ms-2 social-text">Github</span>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

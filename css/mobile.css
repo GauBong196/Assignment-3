@@ -1,0 +1,264 @@
+/* ==========================================================================
+   GIAO DIỆN MOBILE (DƯỚI 768PX)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. NAVIGATION
+   -------------------------------------------------------------------------- */
+/* Biến đổi hàng chứa menu từ Flexbox ngang sang khối dọc */
+.menu-grid-row {
+  display: block !important; /* Dàn các item xuống theo chiều dọc */
+  padding: 10px 0 !important;
+}
+
+/* Định dạng các ô mục menu khi xếp chồng hàng dọc trên Mobile */
+.menu-item {
+  display: block !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+
+  /* 1. Xóa bỏ hoàn toàn border viền bao quanh của Bootstrap */
+  border: none !important;
+  outline: none !important;
+}
+
+/* 2. Tuyệt chiêu dập tắt hoàn toàn đường kẻ dọc pseudo-element ::after ở phần đuôi */
+.menu-item::after,
+.menu-item::before {
+  display: none !important;
+  content: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Tối ưu hóa các đường link menu nằm ngang thanh thoát */
+.menu-link {
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center;
+  padding: 12px 20px !important;
+  font-size: 0.95rem !important;
+  color: #0d6efd;
+  text-decoration: none;
+
+  /* Chỉ giữ lại đường gạch ngang mờ ngăn cách giữa các hàng menu */
+  border-bottom: 1px solid #e9ecef !important;
+  /* Đảm bảo không có border dọc chạy ở đuôi chữ */
+  border-right: none !important;
+}
+
+/* Nút dưới cùng (DỰ ÁN) không cần gạch chân */
+.menu-item:last-child .menu-link {
+  border-bottom: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. CẤU HÌNH PHẦN THÂN (MỤC TIÊU & THÔNG TIN CÁ NHÂN XẾP CHỒNG)
+   -------------------------------------------------------------------------- */
+/* Tối ưu lại khoảng cách đệm của 2 khối lớn trên Mobile */
+.info-section-left,
+.info-section-right {
+  display: block !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  /* Hủy bỏ chiều cao cố định của Desktop */
+  padding: 40px 20px !important;
+  /* Thu hẹp padding cực kỳ gọn gàng sát lề màn hình */
+}
+
+/* Giúp khối chứa nội dung co giãn trọn vẹn bề ngang điện thoại */
+.content-container {
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+/* Căn chỉnh lại các tiêu đề lớn */
+.section-title {
+  font-size: 1.5rem !important;
+  /* Thu nhỏ cỡ chữ tiêu đề tránh tràn viền */
+  margin-bottom: 20px !important;
+}
+
+.section-text {
+  font-size: 1rem !important;
+  text-align: left !important;
+  /* Để căn lề trái giúp người dùng đọc trên điện thoại tự nhiên hơn */
+  line-height: 1.6 !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. TINH CHỈNH CHI TIẾT DANH SÁCH THÔNG TIN & SOCIAL BOX
+   -------------------------------------------------------------------------- */
+.personal-info-list li {
+  font-size: 1rem !important;
+  margin-bottom: 12px !important;
+  /* Thu hẹp margin khoảng cách giữa các thông tin */
+}
+
+/* Chuyển các nhãn in đậm thành dạng khối để text tự động xuống hàng nếu màn hình quá nhỏ */
+.info-label {
+  display: block !important;
+  /* Mỗi nhãn và thông tin sẽ linh hoạt hiển thị gọn gàng */
+  margin-bottom: 2px;
+}
+
+/* Điều chỉnh hộp chứa mạng xã hội xếp thẳng hàng dọc lề trái */
+.social-box {
+  display: flex !important;
+  justify-content: flex-start !important;
+  /* Đổi từ center sang flex-start để căn trái tuyệt đối */
+  margin-top: 25px !important;
+  /* Tạo khoảng cách vừa vặn với dòng Website phía trên */
+  padding-left: 0 !important;
+  /* Đảm bảo không bị dính padding thụt lề */
+  gap: 25px !important;
+  /* Giữ khoảng cách thoáng giữa các icon với nhau */
+}
+
+/* Định dạng các nút icon biểu tượng */
+.social-icon-btn {
+  font-size: 1.2rem !important;
+  /* Kích thước vừa vặn, dễ bấm trên màn hình cảm ứng */
+  color: #0d6efd;
+  text-decoration: none;
+}
+
+/* Thu nhỏ chiều cao Banner trên thiết bị di động */
+.custom-banner {
+  height: 200px !important;
+}
+
+.banner-title {
+  font-size: 1.8rem !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. THÔNG TIN NGHỀ NGHIỆP
+   -------------------------------------------------------------------------- */
+/* Thu nhỏ khoảng cách lề trong card để nhường chỗ cho nội dung text */
+.career-card {
+  padding: 16px !important;
+  margin-bottom: 8px;
+  /* Tạo khoảng cách nhẹ khi các card xếp chồng */
+}
+
+/* Thu nhỏ tiêu đề card*/
+.career-card .card-title {
+  font-size: 1.5rem !important;
+}
+
+/* Thu nhỏ icon tiêu đề góc phải */
+.header-icon-bi {
+  font-size: 1.8rem !important;
+}
+
+/* Tối ưu danh sách công việc trên màn hình dọc */
+.item-details {
+  padding-left: 15px !important;
+  font-size: 0.9rem !important;
+}
+
+/* Ép các thanh đánh giá Ngôn ngữ & Kỹ năng rộng tối đa theo card */
+.custom-bar-group {
+  width: 100% !important;
+  max-width: 100%;
+}
+
+/* Đảm bảo 4 ô sở thích co giãn khít hàng, chữ không bị tràn */
+.hobby-circle-wrap {
+  width: 44px;
+  height: 44px;
+}
+
+.hobby-circle-wrap i {
+  font-size: 1.1rem !important;
+}
+
+.hobby-name {
+  font-size: 0.75rem !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. CHỨNG CHỈ
+   -------------------------------------------------------------------------- */
+/* 1. Đảm bảo khoảng cách giữa các chứng chỉ xếp chồng lên nhau thoáng mắt */
+.certificate-grid {
+  --bs-gutter-y: 2rem !important;
+  /* Tạo gap dọc giữa các khối */
+}
+
+/* 2. Cấu hình lại hệ thống border (đường kẻ phân cách) */
+.certificate-col {
+  border-left: none !important;
+  /* Hủy bỏ hoàn toàn đường kẻ dọc giữa 2 cột của Laptop */
+  padding-left: calc(var(--bs-gutter-x) * 0.5) !important;
+  /* Reset lại padding chuẩn Bootstrap */
+
+  /* Tạo đường kẻ ngang nằm ở DƯỚI mỗi chứng chỉ */
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding-bottom: 2rem !important; /* Khoảng cách từ nội dung đến đường kẻ dưới */
+}
+
+/* 3. ẨN ĐƯỜNG KẺ Ở CHỨNG CHỈ CUỐI CÙNG */
+/* Đảm bảo phần tử cuối cùng không có đường kẻ thừa thãi ở đáy */
+.certificate-grid .col:last-child {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+/* 4. Căn chỉnh lại khối ảnh và chữ trên Mobile cho cân đối */
+.certificate-img-wrapper {
+  max-width: 100%;
+  /* Thu nhỏ ảnh vừa vặn với chiều ngang điện thoại */
+  margin-bottom: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. DỰ ÁN
+   -------------------------------------------------------------------------- */
+.project-meta-bar {
+  padding-left: 20px !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+}
+
+/* Tạo khoảng cách giãn dòng dọc giữa các khối thông tin */
+.meta-item-mb {
+  margin-bottom: 10px;
+}
+
+.meta-text-mb {
+  font-size: 0.95rem !important;
+  color: #495057 !important;
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  /* Giãn cách dòng */
+}
+
+/* Dòng cuối cùng loại bỏ margin-bottom để tránh dư khoảng trống */
+.meta-text-mb:last-child {
+  margin-bottom: 0;
+}
+
+/* Tinh chỉnh khoảng cách giữa Icon và Chữ trên di động */
+.meta-text-mb i {
+  margin-right: 12px;
+  font-size: 1.15rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. FOOTER
+   -------------------------------------------------------------------------- */
+.footer-social-link i {
+  font-size: 1rem;
+}
+
+.footer-social-link .social-text {
+  display: none;
+}
+
+.footer-social-link i {
+  font-size: 1.5rem;
+}

@@ -1,0 +1,163 @@
+/* ==========================================================================
+   CSS ĐỊNH DẠNG PROJECT CHARTER CHUẨN ĐỒ HỌA MẪU
+   ========================================================================== */
+
+body {
+  background-color: #f8f9fa;
+  color: #333333;
+}
+
+/* Khung lưới tổng chứa viền xanh bao ngoài dầy 15px đúng mẫu ảnh */
+.charter-grid-container {
+  display: grid;
+  background-color: #0000ff; /* Tạo màu xanh làm viền ngăn cách */
+  border: 15px solid #0000ff; /* Viền ngoài dày 15px */
+  gap: 15px; /* Độ dày của các thanh ngăn bên trong */
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* Định dạng chung cho tất cả các khối ô vuông */
+.charter-block {
+  background-color: #f1f6fa; /* Màu nền xám xanh nhạt như ảnh */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tiêu đề góc trên mỗi khối (Màu xanh đậm, có gạch chân nhạt) */
+.block-title {
+  color: #0000ff;
+  font-weight: 700;
+  font-size: 1.6rem;
+  padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+  margin-bottom: 0;
+}
+
+/* Vùng nội dung chi tiết phía dưới tiêu đề */
+.block-inner-content {
+  padding: 0 1.5rem 1.5rem 1.5rem;
+  flex-grow: 1;
+}
+
+/* Đường gạch đứt ngăn cách các dòng item phụ trợ */
+.item-row,
+.member-row,
+.tl-node {
+  padding: 0.8rem 0;
+  border-bottom: 1px dashed #ced4da;
+}
+.item-row:last-child,
+.member-row:last-child,
+.tl-node:last-child {
+  border-bottom: none;
+}
+
+/* Định dạng nút tròn số Timeline */
+.tl-badge {
+  width: 32px;
+  height: 32px;
+  background-color: #a491f8; /* Màu tím dịu chuẩn thiết kế */
+  color: #ffffff;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+.tl-details p {
+  font-size: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   1. GIAO DIỆN MÀN HÌNH LAPTOP LỚN (Min-width: 992px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 992px) {
+  .charter-grid-container {
+    /* Thiết lập ma trận lưới 3 cột dọc, 2 hàng ngang */
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "goals   team     timeline"
+      "scopes  primary  timeline";
+  }
+
+  /* Gán nhãn vùng tương ứng cho từng khối dữ liệu */
+  .goals-box {
+    grid-area: goals;
+  }
+  .scopes-box {
+    grid-area: scopes;
+  }
+  .team-box {
+    grid-area: team;
+  }
+  .primary-box {
+    grid-area: primary;
+  }
+  .timeline-box {
+    grid-area: timeline;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. GIAO DIỆN MÀN HÌNH TABLET (Từ 768px đến 991.98px)
+   -------------------------------------------------------------------------- */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .charter-grid-container {
+    /* Bố cục chuyển về: 2 ô hàng trên full-width, 3 ô hàng dưới chia cột */
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "goals    goals"
+      "scopes   scopes"
+      "team     timeline"
+      "primary  timeline";
+  }
+
+  .goals-box {
+    grid-area: goals;
+  }
+  .scopes-box {
+    grid-area: scopes;
+  }
+  .team-box {
+    grid-area: team;
+  }
+  .primary-box {
+    grid-area: primary;
+  }
+  .timeline-box {
+    grid-area: timeline;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. GIAO DIỆN MÀN HÌNH MOBILE NHỎ (Dưới 768px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 767.98px) {
+  .charter-grid-container {
+    /* 1 cột dọc duy nhất, tất cả xếp chồng lên nhau */
+    grid-template-columns: 100%;
+    grid-template-areas: none;
+    border: 10px solid #0000ff; /* Thu nhỏ bớt độ rộng viền trên mobile */
+    gap: 10px;
+  }
+
+  /* Hủy bỏ hoàn toàn cấu trúc khu vực để chúng chảy tự nhiên từ trên xuống */
+  .goals-box,
+  .scopes-box,
+  .team-box,
+  .primary-box,
+  .timeline-box {
+    grid-area: auto;
+  }
+
+  /* Thu nhỏ chữ tiêu đề một chút trên thiết bị cầm tay */
+  .block-title {
+    font-size: 1.35rem;
+    padding: 1rem 1rem 0.25rem 1rem;
+  }
+  .block-inner-content {
+    padding: 0 1rem 1rem 1rem;
+  }
+}

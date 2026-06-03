@@ -1,0 +1,678 @@
+/* ==========================================================================
+   GIAO DIỆN DESKTOP
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. KHU VỰC BANNER & TIÊU ĐỀ TRÊN
+   -------------------------------------------------------------------------- */
+.custom-banner {
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  height: 380px;
+}
+
+.banner-title {
+  letter-spacing: 3px;
+  font-size: 2.5rem;
+}
+
+.banner-subtitle {
+  letter-spacing: 1px;
+}
+
+/* --------------------------------------------------------------------------
+   2. KHU VỰC MENU TRẮNG & AVATAR ĐÈ LÊN NỀN
+   -------------------------------------------------------------------------- */
+.continuous-menu-bar {
+  position: relative;
+  z-index: 10 !important;
+  /* Đảm bảo menu nổi lên trên bề mặt phần thân xám */
+}
+.menu-grid-row {
+  display: flex !important;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 75px;
+  width: 100%;
+}
+
+/* Định dạng chung cho mỗi ô item menu: Chia đều không gian */
+.menu-item {
+  flex: 1; /* Chia đều 100% trục ngang cho các nút bấm */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  border: none !important; /* Xóa bỏ toàn bộ border cũ gây lệch hàng */
+}
+
+/* Tạo đường gạch dọc phân cách bằng pseudo-element (vừa khít, không bao giờ lệch) */
+.menu-item:not(:last-child):not(:nth-child(2))::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 25%;
+  height: 50%; /* Đường kẻ thanh thoát chiếm 50% chiều cao menu */
+  width: 1px;
+  background-color: #dee2e6;
+}
+
+/* Riêng ô thứ 2 (LÝ LỊCH) tạo đường kẻ bên TRÁI để nhường khoảng trống giữa cho Avatar */
+.menu-item:nth-child(1)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background-color: #dee2e6;
+}
+
+/* Tạo khoảng trống cố định ở chính giữa dòng (Cột thứ 3 trống) để Avatar lơ lửng */
+.menu-grid-row > .col-md-1 {
+  flex: 0 0 100px !important; /* Cố định độ rộng 100px ở giữa cho ảnh, không tham gia chia đều chữ */
+  width: 100px !important;
+  border: none !important;
+}
+
+/* Link menu chữ và icon căn giữa tuyệt đối */
+.menu-link {
+  width: 100%;
+  text-decoration: none;
+  color: #0d6efd;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 0;
+  transition: all 0.2s ease-in-out;
+}
+
+.menu-link:hover {
+  color: #0a58ca;
+  background-color: #f8f9fa;
+}
+
+/* Đường kẻ dọc phân cách menu trên Desktop */
+.border-start-md {
+  border-left: 1px solid #dee2e6 !important;
+}
+.border-end-md {
+  border-right: 1px solid #dee2e6 !important;
+}
+
+/* Định vị Avatar lơ lửng đè chuẩn tỉ lệ 50/50 */
+.avatar-wrapper {
+  position: absolute;
+  left: 50%;
+  top: 60% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 999 !important;
+  /* Chỉ số cao nhất để đè lên mọi khối khác */
+}
+
+.avatar-wrapper img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  background-color: #fff;
+}
+
+/* --------------------------------------------------------------------------
+   THÔNG TIN CÁ NHÂN
+   -------------------------------------------------------------------------- */
+.info-section-left,
+.info-section-right {
+  min-height: 400px;
+  /* Padding-top tăng lên 140px để chừa không gian trống cho Avatar đè xuống */
+  padding: 80px 60px 60px 60px;
+}
+
+.content-container {
+  max-width: 540px;
+  width: 100%;
+}
+
+.info-section-left {
+  background-color: #f1f3f5;
+  /* Màu nền xám sáng */
+  justify-content: flex-end;
+  /* Đẩy nội dung dính sát lề trục giữa */
+  width: 50%;
+}
+
+.info-section-right {
+  background-color: #e2e6ea;
+  /* Màu nền xám đậm hơn */
+  justify-content: flex-start;
+  /* Đẩy nội dung dính sát lề trục giữa */
+  width: 50%;
+}
+
+/* Đồng bộ tiêu đề thẳng hàng ngang trên cùng */
+.section-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #212529;
+  margin-top: 0;
+}
+
+.section-text {
+  font-size: 16px;
+  line-height: 1.75;
+  text-align: justify;
+}
+
+/* Chi tiết danh sách thông tin */
+.personal-info-list li {
+  font-size: 16px;
+  margin-bottom: 16px;
+  color: #495057;
+}
+
+/* Cố định lề chữ in đậm giúp các thông tin thẳng hàng dọc */
+.info-label {
+  font-weight: 700;
+  color: #212529;
+  display: inline-block;
+  width: 100px;
+}
+
+/* Icon mạng xã hội */
+.social-icon-btn {
+  color: #0d6efd;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.social-icon-btn:hover {
+  color: #0a58ca;
+  transform: translateY(-3px);
+}
+
+/* ==========================================================================
+   THÔNG TIN NGHỀ NGHIỆP
+   ========================================================================== */
+
+/* Thẻ Card bao bọc: Đổ bóng cực nhẹ, viền mỏng xám */
+.career-card {
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  background-color: #ffffff;
+  box-shadow: none !important;
+  padding: 24px !important; /* Khoảng cách lề trong rộng rãi giống ảnh */
+}
+
+/* Tiêu đề góc Card */
+.career-card .card-title {
+  font-size: 2rem !important;
+  color: #2d3748 !important;
+  font-weight: 700 !important;
+}
+
+/* Kích thước Icon tiêu đề góc phải */
+.header-icon-bi {
+  font-size: 2.2rem !important;
+  color: #a0aec0 !important;
+}
+
+.timeline-container {
+  padding-left: 20px !important;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 35px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Chấm xanh đại diện đầu dòng */
+.timeline-badge {
+  position: absolute;
+  left: -4px;
+  top: 6px;
+  width: 11px;
+  height: 11px;
+  background-color: #0d6efd;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+/* Tiêu đề công ty / Vị trí */
+.item-title {
+  font-size: 1.05rem !important;
+  color: #2d3748 !important;
+  line-height: 1.4;
+}
+
+/* Thời gian làm việc */
+.item-time {
+  font-size: 0.9rem !important;
+  font-style: italic;
+  color: #718096 !important;
+}
+
+/* Badge Hiện tại */
+.badge-current {
+  background-color: #0d6efd !important;
+  color: #ffffff !important;
+  font-weight: normal;
+  font-size: 0.75rem;
+  padding: 4px 8px !important;
+  border-radius: 4px;
+  font-style: normal;
+}
+
+/* List chi tiết công việc */
+.item-details {
+  list-style-type: disc;
+  font-size: 0.95rem !important;
+  color: #4a5568 !important;
+  line-height: 1.7;
+}
+
+.item-details li {
+  margin-bottom: 8px;
+}
+
+/* --------------------------------------------------------------------------
+   SỞ THÍCH
+   -------------------------------------------------------------------------- */
+.hobby-box {
+  width: 70px;
+}
+
+.hobby-circle-wrap {
+  width: 54px;
+  height: 54px;
+  border: 1px solid #0d6efd;
+  /* Viền mỏng màu xanh */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px auto;
+  background-color: transparent;
+}
+
+.hobby-circle-wrap i {
+  font-size: 1.3rem !important;
+  color: #0d6efd !important;
+}
+
+.hobby-name {
+  font-size: 0.8rem !important;
+  color: #4a5568 !important;
+}
+
+/* --------------------------------------------------------------------------
+   THANH ĐÁNH GIÁ
+   -------------------------------------------------------------------------- */
+.metric-item {
+  margin-bottom: 24px;
+}
+
+.metric-item:last-child {
+  margin-bottom: 0;
+}
+
+.metric-name {
+  font-size: 1rem !important;
+  color: #2d3748 !important;
+  margin-bottom: 10px;
+}
+
+.custom-bar-group {
+  display: flex;
+  gap: 4px;
+  width: 140px;
+  /* Độ dài thanh vừa vặn theo ảnh mẫu */
+}
+
+.c-bar {
+  height: 5px;
+  /* Thanh mỏng dẹt */
+  border-radius: 1px;
+  flex: 1;
+}
+
+/* Trạng thái đầy (Màu xanh dương) */
+.c-bar.c-filled {
+  background-color: #0d6efd;
+}
+
+/* Trạng thái trống (Màu xám nhạt) */
+.c-bar.c-empty {
+  background-color: #e2e8f0;
+}
+
+/* ==========================================================================
+   CHỨNG CHỈ - GIẢI THƯỞNG
+   ========================================================================== */
+
+.certificate-section .section-title {
+  font-size: 1.8rem;
+  color: #2d3748;
+}
+
+/* Kiểu chữ tên chứng chỉ */
+.cert-name {
+  font-size: 0.95rem !important;
+  color: #2d3748;
+  line-height: 1.4;
+  letter-spacing: 0.5px;
+}
+
+/* Kiểu chữ phần mô tả nhỏ */
+.cert-details {
+  font-size: 0.9rem;
+  color: #718096 !important;
+}
+
+.cert-details li {
+  margin-bottom: 4px;
+}
+
+/* Khối bọc và xử lý ảnh chứng chỉ */
+.certificate-img-wrapper {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 180px; /* Độ rộng ảnh chuẩn chỉnh giống thiết kế */
+}
+
+.certificate-img {
+  width: 100%;
+  border-radius: 4px; /* Bo góc ảnh cực nhẹ tinh tế */
+  border: 1px solid #e2e8f0; /* Viền mờ bao quanh ảnh */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.certificate-section-wrapper {
+  /* Trải phẳng màu nền xám nhẹ ra toàn bộ chiều ngang trình duyệt */
+  background-color: #f3f3f3 !important;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   XỬ LÝ ĐƯỜNG KẺ GIỮA CÁC CỘT & HÀNG TRÊN DESKTOP
+   -------------------------------------------------------------------------- */
+.certificate-grid {
+  position: relative;
+}
+
+/* Đường kẻ phân cách hàng ngang */
+.certificate-col {
+  position: relative;
+  border-bottom: 1px solid #d4d4d4;
+  padding-bottom: 2rem !important;
+  padding-top: 1rem !important;
+}
+
+/* Riêng hàng cuối cùng (hoặc các phần tử cuối) thì bỏ đường kẻ ngang */
+.certificate-grid .col:last-child {
+  border-bottom: none;
+}
+
+/* Tạo một đường dọc mảnh phân chia giữa cột trái và cột phải */
+.certificate-grid .col:nth-child(even) {
+  border-left: 1px solid #d4d4d4;
+  padding-left: 3rem !important;
+  /* Đẩy khoảng cách chữ xa đường kẻ dọc */
+}
+
+.certificate-img-wrapper {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 180px;
+  /* Độ rộng tối đa rất đẹp trên Laptop */
+}
+
+.certificate-img {
+  width: 100%;
+  height: auto;
+  /* Giữ nguyên tỉ lệ ảnh không bị móp */
+  border-radius: 4px;
+  border: 1px solid #e2e8f0;
+}
+
+/* ==========================================================================
+   6. DỰ ÁN
+   ========================================================================== */
+
+.project-section-title {
+  font-size: 1.8rem;
+  color: #212529;
+}
+
+/* Thẻ card bọc bên ngoài */
+.project-custom-card {
+  border: 1px solid #dee2e6 !important;
+  border-radius: 4px !important;
+  overflow: hidden;
+  background-color: #ffffff;
+}
+
+/* Ảnh nền dự án */
+.project-card-img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+/* Link tên dự án màu xanh bắt mắt */
+.project-main-link {
+  color: #0d6efd;
+  font-size: 1.2rem !important;
+  letter-spacing: 0.3px;
+}
+
+/* Thanh thông tin Meta Bar (Năm, FUNiX, Trách nhiệm) */
+.project-meta-row {
+  border-color: #e9ecef !important;
+  font-size: 0.92rem;
+}
+
+.project-meta-row .meta-item {
+  font-size: 0.9rem;
+  color: #212529 !important;
+}
+
+/* Icon Bootstrap tô màu đen sẫm giống ảnh */
+.project-meta-row i {
+  color: #212529;
+  font-size: 1rem;
+}
+
+/* Huy hiệu hiển thị năm */
+.project-year-badge {
+  background-color: #0d6efd !important; /* Màu xanh đậm hoàng gia chuẩn mẫu */
+  font-size: 0.82rem;
+  border-radius: 20px !important;
+  padding: 6px 16px !important;
+}
+
+/* Bảng chi tiết không viền dọc, chỉ viền ngang */
+.project-info-table {
+  width: 100%;
+}
+
+.project-info-table tr {
+  /* Tạo đường line gạch dưới nhẹ nhàng phân chia giữa các hàng */
+  border-bottom: 1px solid #e9ecef !important;
+}
+
+/* Cột tiêu đề màu ghi bên trái */
+.project-info-table .info-label {
+  color: #868e96 !important; /* Màu chữ ghi xám nhạt */
+  font-size: 0.8rem;
+  padding: 16px 12px 16px 16px !important; /* Căn chỉnh khoảng cách thoáng đạt */
+}
+
+/* Cột nội dung text màu đen bên phải */
+.project-info-table .info-content {
+  color: #212529 !important;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding: 16px 16px 16px 12px !important;
+}
+
+/* Định dạng các dòng văn bản của Nhiệm vụ */
+.project-info-table .duty-text {
+  margin-bottom: 4px;
+}
+.project-info-table .duty-text:last-child {
+  margin-bottom: 0;
+}
+
+.project-meta-bar {
+  border-color: #e9ecef !important;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.project-year-badge {
+  background-color: #0d6efd !important;
+  font-size: 0.8rem;
+  border-radius: 20px !important;
+  padding: 6px 16px !important;
+}
+
+.project-meta-bar i {
+  color: #6c757d;
+  /* Màu ghi xám nhẹ cho icon */
+  font-size: 1.1rem;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.custom-portfolio-footer {
+  background-color: #e9e9e9 !important;
+  width: 100%;
+}
+
+/* Định dạng chung cho cụm link */
+.footer-social-link {
+  transition: transform 0.2s ease;
+}
+
+.footer-social-link:hover {
+  transform: translateY(-2px);
+  /* Hiệu ứng nhấc nhẹ khi di chuột vào */
+}
+
+/* Định dạng chữ đi kèm (Facebook, Linkedin, Github) */
+.footer-social-link .social-text {
+  color: #6c757d !important;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Định dạng chung cho các Icon dạng tròn nền xanh chữ trắng */
+.footer-social-link i {
+  font-size: 1.4rem;
+  color: #0d6efd;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-icon-fb,
+.social-icon-ln,
+.social-icon-gh {
+  color: #3b5998;
+}
+
+/* ==========================================================================
+   ẨN HIỆN THÔNG TIN
+   ========================================================================== */
+
+/* Class hide bắt buộc dùng để ẩn thành phần trên web */
+.hide {
+  display: none !important;
+}
+
+/* Định màu nút bấm Submit */
+.btn-primary {
+  background-color: #0d6efd !important;
+  border-color: #0d6efd !important;
+}
+
+.btn-primary:hover {
+  background-color: #045bde !important;
+}
+
+/* Định dạng cấu trúc hiển thị danh sách thông tin */
+.personal-info-box {
+  padding: 10px 0;
+  animation: smoothFadeIn 0.35s ease-out;
+}
+
+/* Chia độ rộng cố định cho cột tiêu đề bên trái giúp văn bản luôn thẳng hàng */
+.personal-info-box .info-label {
+  width: 130px;
+  color: #212529;
+  flex-shrink: 0;
+}
+
+.personal-info-box .info-value {
+  color: #495057;
+}
+
+/* Tinh chỉnh màu và khoảng cách cho cụm icon liên kết */
+.footer-social-icons a {
+  transition: opacity 0.2s ease;
+}
+.footer-social-icons a:hover {
+  opacity: 0.8;
+}
+
+/* Hiệu ứng chuyển động xuất hiện mượt mà khi đổi trạng thái hiển thị */
+@keyframes smoothFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* BUTTON VIEW MORE */
+/* 1. Class bắt buộc để ẩn phần tử theo yêu cầu đề bài */
+.hide {
+  display: none !important;
+}
+
+/* 2. Đặt trạng thái ẩn mặc định cho nút bấm */
+.career-card .btn-toggle-view {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease; /* Tạo hiệu ứng mượt mà */
+}
+
+/* 3. Khi Hover chuột vào ô (career-card) thì hiện nút bấm lên */
+.career-card:hover .btn-toggle-view {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 4. Định dạng màu sắc nút vàng nhạt (View More) chuẩn thiết kế */
+.btn-warning {
+  background-color: #f9f5d7 !important;
+  border: 1px solid #e2db9a !important;
+  font-size: 0.75rem !important;
+  font-weight: 500;
+}
